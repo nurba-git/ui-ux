@@ -83,7 +83,7 @@ pre { margin: 10px 0 0; background: var(--code-bg); border-radius: 8px; padding:
     <h1>Studyloop design-to-code report</h1>
     <p class="lede">One landing page, built twice in Figma. The first version is unstructured; the second has tokens, components and Auto Layout. Each was turned into HTML/CSS through the Figma MCP server, and the results were compared. The finished page was then sent back to Figma as editable layers.</p>
     <div class="meta">
-      <span><b>Figma file</b> <a href="https://www.figma.com/design/NXhHM4hLhBctVmUqiWSH12" target="_blank" rel="noopener">MCP Design-to-Code — Landing Page</a></span>
+      <span><b>Figma file</b> <a href="https://www.figma.com/design/22bTQtwOV1ZK7WF4Dr5oXY" target="_blank" rel="noopener">MCP Design-to-Code — Landing Page</a></span>
       <span><b>Stack</b> plain HTML + CSS</span>
       <span><b>MCP server</b> <span class="mono">https://mcp.figma.com/mcp</span></span>
     </div>
@@ -94,28 +94,28 @@ pre { margin: 10px 0 0; background: var(--code-bg); border-radius: 8px; padding:
   <div class="scroll"><table>
     <thead><tr><th>Measure (from <code>use_figma</code> audit)</th><th>v1 · unstructured</th><th>v2 · design system</th><th>v3 · from code (reverse)</th></tr></thead>
     <tbody>
-      <tr><td>Solid fills bound to a variable</td><td class="num"><span class="pill bad">0 / 111</span></td><td class="num"><span class="pill good">109 / 109</span></td><td class="num"><span class="pill mid">108 / 108 (primitives only)</span></td></tr>
-      <tr><td>Fills bound to a <em>semantic</em> color token</td><td class="num">0</td><td class="num">109</td><td class="num"><span class="pill bad">0</span></td></tr>
-      <tr><td>Frames with Auto Layout</td><td class="num"><span class="pill bad">0 / 6</span></td><td class="num"><span class="pill good">73 / 77</span></td><td class="num"><span class="pill good">89 / 93</span></td></tr>
+      <tr><td>Solid fills bound to a variable</td><td class="num"><span class="pill bad">0 / 111</span></td><td class="num"><span class="pill good">109 / 109</span></td><td class="num"><span class="pill good">108 / 108</span></td></tr>
+      <tr><td>Fills bound to a <em>semantic</em> color token</td><td class="num">0</td><td class="num">109</td><td class="num"><span class="pill good">108</span></td></tr>
+      <tr><td>Frames with Auto Layout</td><td class="num"><span class="pill bad">0 / 6</span></td><td class="num"><span class="pill good">73 / 77</span></td><td class="num"><span class="pill good">106 / 130</span></td></tr>
       <tr><td>Component instances</td><td class="num">0</td><td class="num">34</td><td class="num"><span class="pill bad">0</span></td></tr>
-      <tr><td>Text layers using a text style</td><td class="num">0 / 62</td><td class="num">62 / 62</td><td class="num">0 / 62</td></tr>
-      <tr><td>Default layer names (Frame 12, Rectangle 7…)</td><td class="num"><span class="pill bad">57</span></td><td class="num">0</td><td class="num">0 (36 are bare tags: span, p, h2)</td></tr>
+      <tr><td>Text layers using a text style</td><td class="num">0 / 62</td><td class="num">62 / 62</td><td class="num"><span class="pill bad">0 / 62</span></td></tr>
+      <tr><td>Default layer names (Frame 12, Rectangle 7…)</td><td class="num"><span class="pill bad">57</span></td><td class="num">0</td><td class="num">0 (38 are generic: Container, Section, List)</td></tr>
       <tr><td>Groups</td><td class="num">7</td><td class="num">0</td><td class="num">0</td></tr>
     </tbody>
   </table></div>
 
   <h2>Workflow</h2>
   <ol class="steps prose">
-    <li><span><b>Design v1.</b> The landing page drawn quickly: absolute positions, hex colors typed in, buttons as Group = Rectangle + Text, default layer names. Frame <span class="mono">2:2</span>.</span></li>
-    <li><span><b>Generate v1.</b> <code>get_design_context</code> on <span class="mono">2:2</span> → HTML/CSS in <code>v1/</code>.</span></li>
-    <li><span><b>Build the design system.</b> 96 variables in 5 collections (Primitives, Color, Spacing, Radius, Typography), 17 text styles, 1 effect style, 8 component sets with variants. The page was rebuilt from instances only. Frame <span class="mono">7:2</span>.</span></li>
+    <li><span><b>Design v1.</b> The landing page drawn quickly: absolute positions, hex colors typed in, buttons as Group = Rectangle + Text, default layer names. Frame <span class="mono">1:5</span>.</span></li>
+    <li><span><b>Generate v1.</b> <code>get_design_context</code> on <span class="mono">1:5</span> → HTML/CSS in <code>v1/</code>.</span></li>
+    <li><span><b>Build the design system.</b> 96 variables in 5 collections (Primitives, Color, Spacing, Radius, Typography), 17 text styles, 1 effect style, 8 component sets with variants. The page was rebuilt from instances only. Frame <span class="mono">3:2</span>.</span></li>
     <li><span><b>Generate v2, find what still confused the agent, fix it in Figma, generate again.</b> Two iterations, logged below.</span></li>
-    <li><span><b>Reverse.</b> The coded page was rendered and brought back into Figma as editable Auto Layout layers (frame <span class="mono">10:2</span>), then audited.</span></li>
+    <li><span><b>Reverse.</b> The running v2 page was captured into Figma as editable layers with <code>generate_figma_design</code> (frame <span class="mono">4:2</span>), then audited.</span></li>
   </ol>
 
   <h2>Before: unstructured design → code</h2>
   <div class="pair">
-    <figure><img src="screenshots/design-v1.png" alt="Figma render of the v1 landing page" loading="lazy"><figcaption><b>Design v1</b> · Figma frame 2:2, 1440 × 2380</figcaption></figure>
+    <figure><img src="screenshots/design-v1.png" alt="Figma render of the v1 landing page" loading="lazy"><figcaption><b>Design v1</b> · Figma frame 1:5, 1440 × 2380</figcaption></figure>
     <figure><img src="screenshots/code-v1-desktop.png" alt="Browser render of the v1 generated code at 1440px" loading="lazy"><figcaption><b>Code v1</b> · Chrome, 1440px</figcaption></figure>
   </div>
   <p class="prose">At 1440px the two look almost identical. That's because the agent copied every x/y coordinate. The problems show up when anything changes.</p>
@@ -136,7 +136,7 @@ pre { margin: 10px 0 0; background: var(--code-bg); border-radius: 8px; padding:
 
   <h2>After: design system → code</h2>
   <div class="pair">
-    <figure><img src="screenshots/design-v2.png" alt="Figma render of the v2 landing page" loading="lazy"><figcaption><b>Design v2</b> · Figma frame 7:2, 1440 × 2422</figcaption></figure>
+    <figure><img src="screenshots/design-v2.png" alt="Figma render of the v2 landing page" loading="lazy"><figcaption><b>Design v2</b> · Figma frame 3:2, 1440 × 2422</figcaption></figure>
     <figure><img src="screenshots/code-v2-desktop.png" alt="Browser render of the v2 generated code at 1440px" loading="lazy"><figcaption><b>Code v2</b> · Chrome, 1440px, page height 2421px</figcaption></figure>
   </div>
 
@@ -206,19 +206,18 @@ pre { margin: 10px 0 0; background: var(--code-bg); border-radius: 8px; padding:
 
   <h2>Reverse direction: code → Figma</h2>
   <div class="pair">
-    <figure><img src="screenshots/design-v3-from-code.png" alt="Figma render of the page rebuilt from code" loading="lazy"><figcaption><b>v3 in Figma</b> · frame 10:2, rebuilt from the rendered v2 page</figcaption></figure>
+    <figure><img src="screenshots/design-v3-from-code.png" alt="Figma render of the page captured from code" loading="lazy"><figcaption><b>v3 in Figma</b> · frame 4:2, captured from the running v2 page with <code>generate_figma_design</code> (browser window 1536px wide)</figcaption></figure>
     <div class="col">
       <h3>How clean is the structure?</h3>
       <ul>
-        <li><b>Layout came back well.</b> 89 of 93 frames have Auto Layout, because flex and grid map directly onto it. Layer names are the CSS class names (<code>session-card</code>, <code>pricing-card__price-row</code>).</li>
-        <li><b>Components did not.</b> 0 instances: the three pricing cards are three separate frame trees. A browser has no notion of a "component", only repeated markup.</li>
-        <li><b>Tokens came back halfway.</b> Computed CSS only carries resolved values. All 108 fills matched a primitive by exact hex, but none could be mapped back to a semantic token. White could be <code>bg/page</code>, <code>bg/card</code> or <code>text/on-brand</code>.</li>
-        <li><b>Text styles are lost.</b> 0 of 62 texts use a style, and 36 layers have bare tag names (<code>span</code>, <code>p</code>, <code>h2</code>).</li>
-        <li><b>Three things needed manual repair</b> after import: padding on elements whose only child is text, a fixed-width flex item (<code>flex: 0 0 520px</code>) that imported as hug, and the progress percentage.</li>
+        <li><b>Tokens came back fully.</b> All 108 fills are bound to the <em>semantic</em> Color variables (<code>color/bg/brand</code>, <code>color/text/muted</code>…). The capture reads the CSS custom properties, and their names match the Figma variables' code syntax, so the round trip closes. This only works because v2 used the same names in code and in Figma.</li>
+        <li><b>Layout came back well.</b> 106 of 130 frames have Auto Layout and none are absolutely positioned. The structure is deeper than the original (130 frames vs 77), with extra wrappers such as <code>Container:margin</code>.</li>
+        <li><b>Layer names come from HTML semantics, not from the design.</b> Names like "Heading 1", "List Item", "Navigation - Main" and "Progress Bar - Aruzhan's progress" come from the tags and ARIA labels. 38 layers are generic (Container, Section, List).</li>
+        <li><b>Components and text styles are lost.</b> 0 instances: the three pricing cards are three separate frame trees, because a browser only sees repeated markup. 0 of 62 texts use a text style.</li>
       </ul>
     </div>
   </div>
-  <p class="note prose">This connector had no <code>generate_figma_design</code> or <code>html_to_figma</code> tool. The agent therefore captured the live DOM (computed styles plus flex/grid data) in a browser and rebuilt it with <code>use_figma</code>. In VS Code, try Figma's "send UI to Figma" capture first and compare its layer tree with this one.</p>
+  <p class="note prose">Capturing from the hidden built-in browser tab timed out. Opening the same capture URL in a normal browser window, in the foreground, worked on the first try.</p>
 
   <h2>Conclusions</h2>
   <div class="cols">
@@ -249,9 +248,9 @@ pre { margin: 10px 0 0; background: var(--code-bg); border-radius: 8px; padding:
   <p class="prose">The full text of each prompt is in <code>prompts.md</code> in the repository. In short:</p>
   <ol class="steps prose">
     <li><span><code>#get_design_context</code>, to confirm the Figma MCP tools are available.</span></li>
-    <li><span>"Implement this Figma frame as a single static page in plain HTML + CSS … <span class="mono">node-id=2-2</span> … match the design at 1440px."</span></li>
+    <li><span>"Implement this Figma frame as a single static page in plain HTML + CSS … <span class="mono">node-id=1-5</span> … match the design at 1440px."</span></li>
     <li><span>"Rebuild the landing page as a proper design system: variable collections with scopes and code syntax, text styles, components with variants, compose the page from instances with Auto Layout."</span></li>
-    <li><span>"Implement <span class="mono">node-id=7-2</span> … every Figma variable into tokens.css with the exact code-syntax names; one class per Figma component; State=Hover → :hover; semantic HTML; responsive to 390px."</span></li>
+    <li><span>"Implement <span class="mono">node-id=3-2</span> … every Figma variable into tokens.css with the exact code-syntax names; one class per Figma component; State=Hover → :hover; semantic HTML; responsive to 390px."</span></li>
     <li><span>"Replace ellipses with rounded frames, make Button hug, make cards FILL; regenerate and update only what changed."</span></li>
     <li><span>"Send v2/index.html back to Figma as editable layers on 'v3 — From code' and audit the structure."</span></li>
   </ol>

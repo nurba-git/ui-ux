@@ -1,7 +1,7 @@
 # Prompt log
 
 Every prompt given to the agent, in order. The Figma file is
-`https://www.figma.com/design/NXhHM4hLhBctVmUqiWSH12` (node links below).
+`https://www.figma.com/design/22bTQtwOV1ZK7WF4Dr5oXY` (node links below).
 
 > The work in this repo was produced through the remote Figma MCP server
 > (`https://mcp.figma.com/mcp`). To get the "MCP setup and use" points, re-run Prompts 1, 3 and 5
@@ -23,13 +23,13 @@ Expected: Copilot lists the Figma MCP tools. If nothing is listed, restart VS Co
 
 ```
 Implement this Figma frame as a single static page in plain HTML + CSS (no frameworks, no Tailwind):
-https://www.figma.com/design/NXhHM4hLhBctVmUqiWSH12?node-id=2-2
+https://www.figma.com/design/22bTQtwOV1ZK7WF4Dr5oXY?node-id=1-5
 
 Use get_design_context and get_screenshot for the frame. Put the result in v1/index.html and
 v1/styles.css. Match the design at 1440px wide. Do not invent content that is not in the design.
 ```
 
-Tool calls made: `get_design_context(nodeId 2:2)` → 118 absolutely positioned nodes, raw hex values,
+Tool calls made: `get_design_context(nodeId 1:5)` → 118 absolutely positioned nodes, raw hex values,
 no components. Result: [`v1/`](v1/index.html).
 
 ---
@@ -47,7 +47,7 @@ In the same Figma file, rebuild the landing page as a proper design system:
 4. Compose the page on "v2 — After" from instances only, Auto Layout everywhere, semantic layer names.
 ```
 
-Result: page `v2 — Design system` (components) and `v2 — After` (node `7:2`).
+Result: page `v2 — Design system` (components) and `v2 — After` (node `3:2`).
 
 ---
 
@@ -55,7 +55,7 @@ Result: page `v2 — Design system` (components) and `v2 — After` (node `7:2`)
 
 ```
 Implement this Figma frame as a static page in plain HTML + CSS:
-https://www.figma.com/design/NXhHM4hLhBctVmUqiWSH12?node-id=7-2
+https://www.figma.com/design/22bTQtwOV1ZK7WF4Dr5oXY?node-id=3-2
 
 Use get_design_context, get_variable_defs and get_screenshot.
 - Put every Figma variable into v2/tokens.css as CSS custom properties with the exact names from
@@ -80,7 +80,7 @@ In the Figma file:
 - FeatureCard: hug height instead of fixed 264px; in the page, Feature grid and Plans fill the
   content width and their cards are FILL.
 - Keep Button instances inside PricingCard at FILL width.
-Then call get_design_context on node 7:2 again and update v2/ only where the output changed.
+Then call get_design_context on node 3:2 again and update v2/ only where the output changed.
 ```
 
 Result: [`v2/`](v2/index.html) — 0 image assets, no fixed widths on buttons or cards.
@@ -90,13 +90,11 @@ Result: [`v2/`](v2/index.html) — 0 image assets, no fixed widths on buttons or
 ## Prompt 5 — reverse direction (bonus): code → Figma
 
 ```
-Send the coded page v2/index.html back to Figma as editable layers on the page
-"v3 — From code (reverse)". Keep the DOM structure: one Auto Layout frame per flex/grid container,
-layer names from the CSS class names. Then audit the result: Auto Layout coverage, components,
-variable bindings, text styles, generic layer names.
+Capture the running page http://localhost:5173/v2/index.html into the Figma file on the page
+"v3 — From code (reverse)" with generate_figma_design. Then audit the result: Auto Layout coverage,
+components, variable bindings, text styles, generic layer names.
 ```
 
-The connector used here had no `generate_figma_design`/`html_to_figma` tool, so the agent captured
-the rendered DOM (computed styles + flex/grid data) in a browser and rebuilt it with `use_figma`.
-In VS Code, Copilot can use the Figma server's "send UI to Figma" capture instead — try that first.
-Result: node `10:2`.
+Serve the folder first (`python -m http.server 5173`), add the capture script tag the tool returns,
+and open the capture URL in a normal browser window kept in the foreground (a background tab times out).
+Result: node `4:2`.

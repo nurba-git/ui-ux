@@ -3,14 +3,14 @@
 UI/UX assignment: design a landing page in Figma, generate HTML/CSS from it through the
 Figma MCP server, compare, improve the design, regenerate, and send the code back to Figma.
 
-**Figma file:** https://www.figma.com/design/NXhHM4hLhBctVmUqiWSH12
+**Figma file:** https://www.figma.com/design/22bTQtwOV1ZK7WF4Dr5oXY
 
 | Figma page | What it is |
 |---|---|
-| `v1 — Before (unstructured)` | Frame `Desktop - 1` (2:2): absolute positions, raw hex colors, default layer names, no components |
+| `v1 — Before (unstructured)` | Frame `Desktop - 1` (1:5): absolute positions, raw hex colors, default layer names, no components |
 | `v2 — Design system (tokens + components)` | 5 variable collections (96 variables), 17 text styles, 1 effect style, 8 component sets |
-| `v2 — After (landing page)` | Frame `Landing page` (7:2): instances only, Auto Layout, every fill bound to a variable |
-| `v3 — From code (reverse)` | Frame `page (from code)` (10:2): the coded v2 page brought back as editable layers |
+| `v2 — After (landing page)` | Frame `Landing page` (3:2): instances only, Auto Layout, every fill bound to a variable |
+| `v3 — From code (reverse)` | Frame `page (from code)` (4:2): the coded v2 page brought back as editable layers |
 
 ## Repository
 
