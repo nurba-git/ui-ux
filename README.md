@@ -3,6 +3,11 @@
 UI/UX assignment: design a landing page in Figma, generate HTML/CSS from it through the
 Figma MCP server, compare, improve the design, regenerate, and send the code back to Figma.
 
+**Author:** Nurbakyt Sagidulla
+
+> ## 📄 [Read the report → REPORT.md](REPORT.md)
+> Before/after screenshots, the prompts used, the tables of differences, the VS Code + Copilot run, and conclusions on what in a design helps AI and what gets in its way.
+
 **Figma file:** https://www.figma.com/design/22bTQtwOV1ZK7WF4Dr5oXY
 
 | Figma page | What it is |
@@ -22,7 +27,8 @@ v2/            code generated from the design-system frame
   styles.css   one class per Figma component; hover = State=Hover variant; responsive breakpoints
 screenshots/   design-*.png (Figma), code-*.png (Chrome), vscode/ (MCP setup and Copilot chat)
 prompts.md     every prompt, in order
-report.html    the report: before/after screenshots, difference tables, iteration log, conclusions
+REPORT.md      the report (renders on GitHub)
+report.html    the same report as a standalone web page
 ```
 
 Open `v1/index.html` or `v2/index.html` directly in a browser — no build step.
