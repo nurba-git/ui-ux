@@ -204,6 +204,18 @@ pre { margin: 10px 0 0; background: var(--code-bg); border-radius: 8px; padding:
     </tbody>
   </table></div>
 
+  <h2>Run in VS Code + GitHub Copilot</h2>
+  <p class="prose">The remote server <span class="mono">https://mcp.figma.com/mcp</span> was added to <code>.vscode/mcp.json</code>, authenticated with the author's Figma account, and used from Copilot Chat in Agent mode. Copilot made 11 steps in 2 min 19 s. Three of them were calls to the Figma MCP server (<code>get_variable_defs</code>, <code>get_screenshot</code>, <code>get_design_context</code>), and the result was written to <code>copilot-v2/</code> (+512 lines).</p>
+  <div class="pair">
+    <figure><img src="screenshots/vscode/01-mcp-server-running.png" alt="mcp.json in VS Code with the figma server Running" loading="lazy"><figcaption><b>Setup</b> · <code>.vscode/mcp.json</code>, server status Running after signing in to Figma</figcaption></figure>
+    <figure><img src="screenshots/vscode/03-copilot-prompt.jpg" alt="Copilot chat with the prompt and 11 completed steps" loading="lazy"><figcaption><b>Prompt</b> · Copilot Chat, Agent mode, "Completed 11 steps in 2m 19s"</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="screenshots/vscode/04-copilot-figma-mcp-tool-calls.jpg" alt="Copilot chat showing Get Variable Definitions, Get Screenshot and Get Design Context from the figma MCP server" loading="lazy"><figcaption><b>Tool calls</b> · Get Variable Definitions, Get Screenshot, Get Design Context — figma (MCP Server)</figcaption></figure>
+    <figure><img src="screenshots/code-copilot-v2-desktop.png" alt="Browser render of the page Copilot generated" loading="lazy"><figcaption><b>Copilot result</b> · <code>copilot-v2/index.html</code> in Chrome, 1440px</figcaption></figure>
+  </div>
+  <p class="note prose">Copilot read <code>v2/</code> before generating and wrote in the chat that it would use the existing page "as project context". Its output therefore has the same class names and breakpoints as v2, with the tokens merged into one <code>styles.css</code>. That's the intended behavior for an agent in a real project: reuse what already exists instead of starting from zero. It also means the clean design and the existing code reinforced each other.</p>
+
   <h2>Reverse direction: code → Figma</h2>
   <div class="pair">
     <figure><img src="screenshots/design-v3-from-code.png" alt="Figma render of the page captured from code" loading="lazy"><figcaption><b>v3 in Figma</b> · frame 4:2, captured from the running v2 page with <code>generate_figma_design</code> (browser window 1536px wide)</figcaption></figure>
