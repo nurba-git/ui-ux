@@ -1,0 +1,103 @@
+/*
+  Design tokens — mirrors the Figma variable collections 1:1.
+  Names come from each variable's WEB code syntax (var(--…)) set in Figma,
+  so get_design_context emitted these exact names.
+  Collections: Primitives · Color (mode: Light) · Spacing · Radius · Typography
+*/
+:root {
+  /* ---- Primitives (hidden in Figma pickers: scopes = []) ---- */
+  --primitive-violet-50: #f5f3ff;
+  --primitive-violet-100: #e9e5ff;
+  --primitive-violet-200: #dad5ff;
+  --primitive-violet-500: #5b4cf0;
+  --primitive-violet-600: #4a3bdb;
+  --primitive-ink-900: #1e1b3a;
+  --primitive-ink-600: #5f5c77;
+  --primitive-ink-400: #8b88a3;
+  --primitive-ink-300: #b9b4e0;
+  --primitive-gray-0: #ffffff;
+  --primitive-gray-25: #faf9ff;
+  --primitive-gray-100: #eeecf8;
+  --primitive-gray-150: #ece9f7;
+  --primitive-gray-200: #e4e1f5;
+  --primitive-gray-250: #d9d5ee;
+  --primitive-amber-400: #ffb547;
+  --primitive-amber-100: #fff0d9;
+  --primitive-mint-400: #4cc9a0;
+  --primitive-mint-100: #ddf6ee;
+  --primitive-rose-400: #ff7a8a;
+  --primitive-sky-400: #5ba8ff;
+
+  /* ---- Color (semantic, aliases of primitives) ---- */
+  --color-bg-page: var(--primitive-gray-0);
+  --color-bg-subtle: var(--primitive-violet-50);
+  --color-bg-card: var(--primitive-gray-0);
+  --color-bg-card-muted: var(--primitive-gray-25);
+  --color-bg-inverse: var(--primitive-ink-900);
+  --color-bg-brand: var(--primitive-violet-500);
+  --color-bg-brand-hover: var(--primitive-violet-600);
+  --color-bg-brand-soft: var(--primitive-violet-100);
+  --color-bg-track: var(--primitive-gray-100);
+  --color-bg-accent: var(--primitive-amber-400);
+  --color-bg-icon-violet: var(--primitive-violet-100);
+  --color-bg-icon-mint: var(--primitive-mint-100);
+  --color-bg-icon-amber: var(--primitive-amber-100);
+  --color-avatar-1: var(--primitive-amber-400);
+  --color-avatar-2: var(--primitive-mint-400);
+  --color-avatar-3: var(--primitive-rose-400);
+  --color-avatar-4: var(--primitive-sky-400);
+  --color-text-primary: var(--primitive-ink-900);
+  --color-text-secondary: var(--primitive-ink-600);
+  --color-text-muted: var(--primitive-ink-400);
+  --color-text-brand: var(--primitive-violet-500);
+  --color-text-on-brand: var(--primitive-gray-0);
+  --color-text-on-brand-muted: var(--primitive-violet-200);
+  --color-text-on-inverse: var(--primitive-gray-0);
+  --color-text-on-inverse-muted: var(--primitive-ink-300);
+  --color-border-default: var(--primitive-gray-200);
+  --color-border-subtle: var(--primitive-gray-150);
+  --color-border-strong: var(--primitive-gray-250);
+
+  /* ---- Spacing ---- */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-page-x: 120px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-full: 999px;
+
+  /* ---- Typography ---- */
+  --font-family-base: "Inter", system-ui, sans-serif;
+  --font-size-display: 64px;   --font-line-height-display: 72px;
+  --font-size-h2: 44px;        --font-line-height-h2: 52px;
+  --font-size-h3: 22px;        --font-line-height-h3: 28px;
+  --font-size-price: 48px;     --font-line-height-price: 56px;
+  --font-size-timer: 44px;     --font-line-height-timer: 52px;
+  --font-size-cta: 36px;       --font-line-height-cta: 44px;
+  --font-size-body-lg: 20px;   --font-line-height-body-lg: 30px;
+  --font-size-body-md: 16px;   --font-line-height-body-md: 25px;
+  --font-size-body-sm: 14px;   --font-line-height-body-sm: 20px;
+  --font-size-label: 16px;     --font-line-height-label: 20px;
+  --font-size-caption: 13px;   --font-line-height-caption: 16px;
+  --font-size-logo: 22px;      --font-line-height-logo: 28px;
+  --font-size-card-title: 20px; --font-line-height-card-title: 28px;
+
+  /* ---- Effects (Figma effect style "Shadow/Card lg") ---- */
+  --shadow-card-lg: 0 20px 48px rgba(51, 38, 128, 0.12);
+}

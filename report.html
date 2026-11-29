@@ -1,0 +1,258 @@
+<title>Studyloop design-to-code report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column (~70ch) that widens to full width for screenshot pairs and tables. */
+:root {
+  --bg: #fbfbfd; --surface: #ffffff; --fg: #1e1b3a; --muted: #625f7a; --line: #e3e1ee;
+  --accent: #5b4cf0; --accent-soft: #eeebff; --bad: #b4233c; --bad-soft: #fdecef; --good: #157a55; --good-soft: #e5f6ee;
+  --code-bg: #f3f2f8;
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #13121c; --surface: #1b1a27; --fg: #ecebf5; --muted: #a3a1b8; --line: #2e2c40;
+  --accent: #9d93ff; --accent-soft: #2a2650; --bad: #ff8fa0; --bad-soft: #3a1f27; --good: #6fd3a8; --good-soft: #17322a;
+  --code-bg: #232234; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #13121c; --surface: #1b1a27; --fg: #ecebf5; --muted: #a3a1b8; --line: #2e2c40;
+  --accent: #9d93ff; --accent-soft: #2a2650; --bad: #ff8fa0; --bad-soft: #3a1f27; --good: #6fd3a8; --good-soft: #17322a;
+  --code-bg: #232234; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 48px 96px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); }
+h3 { font-size: 19px; font-weight: 700; margin-top: 36px; }
+p { margin: 12px 0 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 19px; color: var(--muted); margin-top: 16px; max-width: 62ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font-size: 14px; color: var(--muted); }
+.meta b { color: var(--fg); font-weight: 600; }
+
+.scroll { overflow-x: auto; margin-top: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; background: var(--code-bg); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.pill.mid { background: var(--accent-soft); color: var(--accent); }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.pair.three { grid-template-columns: repeat(3, 1fr); }
+figure { margin: 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; max-height: 820px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #fff; }
+figure.phone img { max-height: 820px; }
+figcaption { font-size: 13px; color: var(--muted); padding: 10px 12px; }
+figcaption b { color: var(--fg); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.col { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.col h3 { margin-top: 0; font-size: 17px; }
+.col ul { margin: 10px 0 0; padding-left: 18px; }
+.col li { margin-top: 6px; }
+pre { margin: 10px 0 0; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; white-space: pre; }
+
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
+.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border-radius: 6px; text-align: center; line-height: 28px; height: 28px; }
+.note { margin-top: 20px; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 15px; }
+
+@media (max-width: 760px) {
+  .pair, .pair.three, .cols { grid-template-columns: 1fr; }
+  h2 { margin-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">UI/UX assignment · Design-to-code with the Figma MCP server</p>
+    <h1>Studyloop design-to-code report</h1>
+    <p class="lede">One landing page, built twice in Figma. The first version is unstructured; the second has tokens, components and Auto Layout. Each was turned into HTML/CSS through the Figma MCP server, and the results were compared. The finished page was then sent back to Figma as editable layers.</p>
+    <div class="meta">
+      <span><b>Figma file</b> <a href="https://www.figma.com/design/NXhHM4hLhBctVmUqiWSH12" target="_blank" rel="noopener">MCP Design-to-Code — Landing Page</a></span>
+      <span><b>Stack</b> plain HTML + CSS</span>
+      <span><b>MCP server</b> <span class="mono">https://mcp.figma.com/mcp</span></span>
+    </div>
+  </header>
+
+  <h2>What the design changed in the code</h2>
+  <p class="prose">The same audit ran on each Figma frame. The design-system version gave the agent names, values and structure it could carry into code. With the unstructured version, all it had was coordinates.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Measure (from <code>use_figma</code> audit)</th><th>v1 · unstructured</th><th>v2 · design system</th><th>v3 · from code (reverse)</th></tr></thead>
+    <tbody>
+      <tr><td>Solid fills bound to a variable</td><td class="num"><span class="pill bad">0 / 111</span></td><td class="num"><span class="pill good">109 / 109</span></td><td class="num"><span class="pill mid">108 / 108 (primitives only)</span></td></tr>
+      <tr><td>Fills bound to a <em>semantic</em> color token</td><td class="num">0</td><td class="num">109</td><td class="num"><span class="pill bad">0</span></td></tr>
+      <tr><td>Frames with Auto Layout</td><td class="num"><span class="pill bad">0 / 6</span></td><td class="num"><span class="pill good">73 / 77</span></td><td class="num"><span class="pill good">89 / 93</span></td></tr>
+      <tr><td>Component instances</td><td class="num">0</td><td class="num">34</td><td class="num"><span class="pill bad">0</span></td></tr>
+      <tr><td>Text layers using a text style</td><td class="num">0 / 62</td><td class="num">62 / 62</td><td class="num">0 / 62</td></tr>
+      <tr><td>Default layer names (Frame 12, Rectangle 7…)</td><td class="num"><span class="pill bad">57</span></td><td class="num">0</td><td class="num">0 (36 are bare tags: span, p, h2)</td></tr>
+      <tr><td>Groups</td><td class="num">7</td><td class="num">0</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Workflow</h2>
+  <ol class="steps prose">
+    <li><span><b>Design v1.</b> The landing page drawn quickly: absolute positions, hex colors typed in, buttons as Group = Rectangle + Text, default layer names. Frame <span class="mono">2:2</span>.</span></li>
+    <li><span><b>Generate v1.</b> <code>get_design_context</code> on <span class="mono">2:2</span> → HTML/CSS in <code>v1/</code>.</span></li>
+    <li><span><b>Build the design system.</b> 96 variables in 5 collections (Primitives, Color, Spacing, Radius, Typography), 17 text styles, 1 effect style, 8 component sets with variants. The page was rebuilt from instances only. Frame <span class="mono">7:2</span>.</span></li>
+    <li><span><b>Generate v2, find what still confused the agent, fix it in Figma, generate again.</b> Two iterations, logged below.</span></li>
+    <li><span><b>Reverse.</b> The coded page was rendered and brought back into Figma as editable Auto Layout layers (frame <span class="mono">10:2</span>), then audited.</span></li>
+  </ol>
+
+  <h2>Before: unstructured design → code</h2>
+  <div class="pair">
+    <figure><img src="screenshots/design-v1.png" alt="Figma render of the v1 landing page" loading="lazy"><figcaption><b>Design v1</b> · Figma frame 2:2, 1440 × 2380</figcaption></figure>
+    <figure><img src="screenshots/code-v1-desktop.png" alt="Browser render of the v1 generated code at 1440px" loading="lazy"><figcaption><b>Code v1</b> · Chrome, 1440px</figcaption></figure>
+  </div>
+  <p class="prose">At 1440px the two look almost identical. That's because the agent copied every x/y coordinate. The problems show up when anything changes.</p>
+
+  <h3>Differences: design v1 vs code v1</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Area</th><th>Design v1</th><th>Generated code v1</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Spacing</td><td>Hand-placed; card inset is 31px on features and 32px on pricing</td><td>Copied as <code>left: 151px</code>, <code>top: 272px</code> on 118 elements; the 31/32 inconsistency is preserved</td><td><span class="pill mid">matches, but frozen</span></td></tr>
+      <tr><td>Colors</td><td>22 distinct hex values typed in; two near-identical purples (<code>#5B4CF0</code>, <code>#5A4BEF</code>)</td><td>Same 22 literals inline; the stray <code>#5a4bef</code> survives in the hero pill</td><td><span class="pill bad">no tokens</span></td></tr>
+      <tr><td>Fonts</td><td>Inter 400–800, mostly default line height</td><td>Correct weights; <code>line-height: normal</code>, which varies between browsers</td><td><span class="pill mid">minor drift</span></td></tr>
+      <tr><td>Button labels</td><td>Text centered by eye inside a rectangle</td><td>Label placed at <code>left: 1205.5px</code> on top of a separate div; changing the label breaks centering</td><td><span class="pill bad">fragile</span></td></tr>
+      <tr><td>Responsiveness</td><td>One 1440px frame</td><td>Fixed 1440px canvas; at 390px it is cut off and scrolls sideways</td><td><span class="pill bad">fails</span></td></tr>
+      <tr><td>Semantics</td><td>Layer names like Frame 3, Rectangle 41, Group 52</td><td>Everything is <code>div</code> or <code>p</code>: no h1, nav, links or buttons</td><td><span class="pill bad">not accessible</span></td></tr>
+      <tr><td>States</td><td>None designed</td><td>No hover or focus</td><td><span class="pill bad">missing</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>After: design system → code</h2>
+  <div class="pair">
+    <figure><img src="screenshots/design-v2.png" alt="Figma render of the v2 landing page" loading="lazy"><figcaption><b>Design v2</b> · Figma frame 7:2, 1440 × 2422</figcaption></figure>
+    <figure><img src="screenshots/code-v2-desktop.png" alt="Browser render of the v2 generated code at 1440px" loading="lazy"><figcaption><b>Code v2</b> · Chrome, 1440px, page height 2421px</figcaption></figure>
+  </div>
+
+  <h3>Differences: design v2 vs code v2</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Area</th><th>Design v2</th><th>Generated code v2</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Spacing</td><td>Every padding and gap bound to <code>space/*</code> (4–120)</td><td><code>var(--space-*)</code> everywhere; page height 2421 vs 2422 in Figma (1px from text rounding)</td><td><span class="pill good">match</span></td></tr>
+      <tr><td>Colors</td><td>28 semantic color variables aliasing 21 primitives</td><td><code>tokens.css</code> reproduces both layers with the exact names from the variables' code syntax; no literals in <code>styles.css</code></td><td><span class="pill good">match</span></td></tr>
+      <tr><td>Fonts</td><td>17 text styles bound to size and line-height variables</td><td>One <code>text-*</code> class per style; letter-spacing carried over (−1px display, 1.5px eyebrow)</td><td><span class="pill good">match</span></td></tr>
+      <tr><td>Component widths</td><td>Buttons hug the label (after iteration 2)</td><td>"Get started" is 136px in code vs 137px in Figma</td><td><span class="pill good">±1px</span></td></tr>
+      <tr><td>Hover states</td><td>Button and NavLink have State=Hover variants</td><td><code>get_design_context</code> only described variants used on the page (<code>state?: "Default"</code>), so the hover colors came from the component set. They became <code>:hover</code> rules using <code>--color-bg-brand-hover</code></td><td><span class="pill mid">needed a second lookup</span></td></tr>
+      <tr><td>Progress bars</td><td>Figma has no percentage width, so progress is the track's right padding</td><td>The raw output said <code>pr-[56px]</code>. The component description explained the encoding, and the code uses <code>width: calc(var(--value) * 1%)</code></td><td><span class="pill mid">needed a description</span></td></tr>
+      <tr><td>Responsiveness</td><td>Desktop frame only, but Auto Layout gives the agent FILL / HUG intent</td><td>Grid and flex with two breakpoints (1100px, 760px); tokens change for mobile (<code>--space-page-x</code>: 120 → 20px)</td><td><span class="pill mid">agent-added; no mobile frame to check against</span></td></tr>
+      <tr><td>Semantics</td><td>Layers named after their role (Header, Hero copy, Session card, PricingCard / Group)</td><td><code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>h1–h3</code>, <code>ul/li</code>, links; progress bars have <code>role="progressbar"</code> and values</td><td><span class="pill good">match</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Mobile, 390px</h3>
+  <div class="pair">
+    <figure class="phone"><img src="screenshots/code-v1-mobile.png" alt="v1 code at 390px, cut off on the right" loading="lazy"><figcaption><b>Code v1 at 390px</b> · fixed 1440px canvas, content cut off</figcaption></figure>
+    <figure class="phone"><img src="screenshots/code-v2-mobile.png" alt="v2 code at 390px, single column" loading="lazy"><figcaption><b>Code v2 at 390px</b> · single column, nav collapsed</figcaption></figure>
+  </div>
+
+  <h3>The same button, generated from each design</h3>
+  <div class="cols">
+    <div class="col">
+      <h3>From v1 (Group = Rectangle + Text)</h3>
+<pre>&lt;div class="box" style="left:120px;top:456px;
+  width:180px;height:52px;background:#5b4cf0;
+  border-radius:10px"&gt;&lt;/div&gt;
+&lt;p class="t" style="left:160px;top:472.5px;
+  font-size:16px;font-weight:600;color:#ffffff"&gt;
+  Start for free&lt;/p&gt;</pre>
+    </div>
+    <div class="col">
+      <h3>From v2 (Button, Variant=Primary)</h3>
+<pre>&lt;a class="button button--primary" href="#"&gt;
+  Start for free&lt;/a&gt;
+
+.button--primary {
+  background: var(--color-bg-brand);
+  color: var(--color-text-on-brand); }
+.button--primary:hover {
+  background: var(--color-bg-brand-hover); }</pre>
+    </div>
+  </div>
+
+  <h2>Iteration log</h2>
+  <p class="prose">Each row is something that confused the agent, the fix made in Figma, and what changed in the next <code>get_design_context</code> output.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>#</th><th>What confused the agent</th><th>Fix in Figma</th><th>Effect on generated code</th></tr></thead>
+    <tbody>
+      <tr><td colspan="4"><b>Iteration 1: v1 → v2</b></td></tr>
+      <tr><td class="num">1</td><td>Hex values typed in; a near-duplicate purple</td><td>Primitives + semantic Color collections; every fill bound</td><td>Colors arrive as <code>var(--color-bg-brand, #5b4cf0)</code>; the duplicate is gone</td></tr>
+      <tr><td class="num">2</td><td>No Auto Layout: 118 absolutely positioned nodes</td><td>Auto Layout on 73 of 77 frames</td><td>Absolute <code>left/top</code> replaced by flex direction, gap and padding</td></tr>
+      <tr><td class="num">3</td><td>57 default names</td><td>Every layer named for its role</td><td>Class names like <code>hero__copy</code> and <code>pricing-card</code> instead of <code>.box</code> and <code>.t</code></td></tr>
+      <tr><td class="num">4</td><td>Buttons and cards as loose shapes</td><td>8 component sets with variants and text properties</td><td>Output contains <code>Button</code>, <code>Badge</code>, <code>SectionHeader</code>, <code>FeatureCard</code> and <code>NavLink</code> with typed props</td></tr>
+      <tr><td class="num">5</td><td>No text styles</td><td>17 styles bound to typography variables</td><td>Font size and line height arrive as tokens</td></tr>
+      <tr><td colspan="4"><b>Iteration 2: v2 → v2.1</b></td></tr>
+      <tr><td class="num">6</td><td>Ellipses (avatars, check dots) exported as 6 SVG image assets</td><td>Ellipses replaced by frames with <code>radius/full</code></td><td>0 image assets; plain divs with token colors</td></tr>
+      <tr><td class="num">7</td><td>Button main component fixed at 160px → <code>w-[160px]</code> on every button</td><td>Button set to hug its label</td><td>Buttons size to their text; full width only inside pricing cards</td></tr>
+      <tr><td class="num">8</td><td>FeatureCard fixed at 376 × 264 → <code>w-[376px] h-[264px]</code></td><td>Cards FILL the grid; height hugs content</td><td><code>flex-[1_0_0]</code>, which became a 3-column CSS grid</td></tr>
+      <tr><td class="num">9</td><td>Progress percentage only expressible as padding</td><td>Encoding explained in the MemberRow description</td><td>Agent read the description and wrote a percentage-based bar</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Reverse direction: code → Figma</h2>
+  <div class="pair">
+    <figure><img src="screenshots/design-v3-from-code.png" alt="Figma render of the page rebuilt from code" loading="lazy"><figcaption><b>v3 in Figma</b> · frame 10:2, rebuilt from the rendered v2 page</figcaption></figure>
+    <div class="col">
+      <h3>How clean is the structure?</h3>
+      <ul>
+        <li><b>Layout came back well.</b> 89 of 93 frames have Auto Layout, because flex and grid map directly onto it. Layer names are the CSS class names (<code>session-card</code>, <code>pricing-card__price-row</code>).</li>
+        <li><b>Components did not.</b> 0 instances: the three pricing cards are three separate frame trees. A browser has no notion of a "component", only repeated markup.</li>
+        <li><b>Tokens came back halfway.</b> Computed CSS only carries resolved values. All 108 fills matched a primitive by exact hex, but none could be mapped back to a semantic token. White could be <code>bg/page</code>, <code>bg/card</code> or <code>text/on-brand</code>.</li>
+        <li><b>Text styles are lost.</b> 0 of 62 texts use a style, and 36 layers have bare tag names (<code>span</code>, <code>p</code>, <code>h2</code>).</li>
+        <li><b>Three things needed manual repair</b> after import: padding on elements whose only child is text, a fixed-width flex item (<code>flex: 0 0 520px</code>) that imported as hug, and the progress percentage.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note prose">This connector had no <code>generate_figma_design</code> or <code>html_to_figma</code> tool. The agent therefore captured the live DOM (computed styles plus flex/grid data) in a browser and rebuilt it with <code>use_figma</code>. In VS Code, try Figma's "send UI to Figma" capture first and compare its layer tree with this one.</p>
+
+  <h2>Conclusions</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>What helps the AI</h3>
+      <ul>
+        <li><b>Variables with code syntax.</b> The agent copies <code>var(--color-bg-brand)</code> verbatim, so the token names in Figma become the CSS names.</li>
+        <li><b>Auto Layout.</b> It is the only way the agent learns intent ("these sit in a row 16px apart, this one fills the width"). Without it, it sees coordinates.</li>
+        <li><b>Components with variants and text properties.</b> These become reusable code components with props instead of copy-pasted markup.</li>
+        <li><b>Role-based layer names.</b> They turn into class names and help the agent choose the right HTML element.</li>
+        <li><b>Component descriptions.</b> They are returned with the design context and resolved the one case Figma cannot express (percentage progress).</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>What gets in its way</h3>
+      <ul>
+        <li><b>Hard-coded hex values</b>, especially near-duplicates: the agent cannot tell a typo from a second brand color.</li>
+        <li><b>Groups and absolute positions.</b> A Group of Rectangle + Text is not a button to the agent; it is two unrelated boxes.</li>
+        <li><b>Fixed sizes on components</b> (a 160px button, a 264px card). They become fixed widths in CSS and break with longer text.</li>
+        <li><b>Ellipses and vectors for simple shapes.</b> They are exported as image files instead of CSS.</li>
+        <li><b>Variants not placed on the canvas</b> (Hover). The design context only describes what is used, so states are easy to miss.</li>
+        <li><b>A single desktop frame.</b> Responsive behavior was the agent's guess, and there was nothing to check it against.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Prompts</h2>
+  <p class="prose">The full text of each prompt is in <code>prompts.md</code> in the repository. In short:</p>
+  <ol class="steps prose">
+    <li><span><code>#get_design_context</code>, to confirm the Figma MCP tools are available.</span></li>
+    <li><span>"Implement this Figma frame as a single static page in plain HTML + CSS … <span class="mono">node-id=2-2</span> … match the design at 1440px."</span></li>
+    <li><span>"Rebuild the landing page as a proper design system: variable collections with scopes and code syntax, text styles, components with variants, compose the page from instances with Auto Layout."</span></li>
+    <li><span>"Implement <span class="mono">node-id=7-2</span> … every Figma variable into tokens.css with the exact code-syntax names; one class per Figma component; State=Hover → :hover; semantic HTML; responsive to 390px."</span></li>
+    <li><span>"Replace ellipses with rounded frames, make Button hug, make cards FILL; regenerate and update only what changed."</span></li>
+    <li><span>"Send v2/index.html back to Figma as editable layers on 'v3 — From code' and audit the structure."</span></li>
+  </ol>
+</div>

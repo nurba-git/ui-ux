@@ -1,0 +1,8 @@
+/* v1 — generated from the unstructured Figma frame. Everything is absolute, every value is a raw literal. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Inter", sans-serif; background: #ffffff; }
+.desktop-1 { position: relative; width: 1440px; height: 2380px; background: #ffffff; }
+.frame { position: absolute; left: 0; width: 1440px; overflow: hidden; }
+.box { position: absolute; }
+.dot { width: 18px; height: 18px; border-radius: 9px; }
+.t { position: absolute; white-space: nowrap; line-height: normal; }

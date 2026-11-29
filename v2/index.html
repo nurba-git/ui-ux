@@ -1,0 +1,194 @@
+<!doctype html>
+<!--
+  v2 — generated from Figma node 7:2 ("Landing page") on "v2 — After (landing page)".
+  Prompt 3 (see ../prompts.md). Built from components with variants, variables and Auto Layout,
+  so get_design_context returned reusable components with props and var(--token) references.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studyloop — study together, stay on track</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Header (7:3) -->
+<header class="site-header">
+  <a class="logo" href="#" aria-label="Studyloop home">
+    <span class="logo__mark" aria-hidden="true"></span>
+    <span class="logo__wordmark">Studyloop</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a class="nav-link" href="#features">Features</a>
+    <a class="nav-link" href="#pricing">Pricing</a>
+    <a class="nav-link" href="#reviews">Reviews</a>
+  </nav>
+  <div class="header-actions">
+    <a class="nav-link nav-link--strong" href="#">Log in</a>
+    <a class="button button--primary" href="#">Get started</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero (7:19) -->
+  <section class="hero">
+    <div class="hero__copy">
+      <span class="badge badge--brand-soft">New: shared focus timers</span>
+      <h1 class="text-display">Study together.<br>Stay on track.</h1>
+      <p class="hero__lead text-body-lg">Studyloop turns your study group into a team. Plan sessions, run shared focus timers and see everyone's progress in one place.</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#">Start for free</a>
+        <a class="button button--secondary" href="#">Watch demo</a>
+      </div>
+      <p class="hero__note text-body-sm">Free for groups up to 5 · No card needed</p>
+    </div>
+
+    <!-- Session card (7:31) -->
+    <article class="session-card" aria-label="Example study session">
+      <header class="session-card__header">
+        <h2 class="text-card-title">Tonight's session</h2>
+        <p class="session-card__meta text-body-sm">Algorithms · 4 members</p>
+      </header>
+      <div class="focus-timer">
+        <span class="focus-timer__label text-body-sm">Focus timer</span>
+        <span class="text-timer">24:59</span>
+      </div>
+      <ul class="members">
+        <li class="member-row">
+          <span class="member-row__avatar member-row__avatar--1" aria-hidden="true"></span>
+          <span class="member-row__name text-body-md">Aruzhan</span>
+          <span class="progress" role="progressbar" aria-label="Aruzhan's progress" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><span class="progress__fill" style="--value:80"></span></span>
+        </li>
+        <li class="member-row">
+          <span class="member-row__avatar member-row__avatar--2" aria-hidden="true"></span>
+          <span class="member-row__name text-body-md">Daniyar</span>
+          <span class="progress" role="progressbar" aria-label="Daniyar's progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span class="progress__fill" style="--value:60"></span></span>
+        </li>
+        <li class="member-row">
+          <span class="member-row__avatar member-row__avatar--3" aria-hidden="true"></span>
+          <span class="member-row__name text-body-md">Mira</span>
+          <span class="progress" role="progressbar" aria-label="Mira's progress" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"><span class="progress__fill" style="--value:95"></span></span>
+        </li>
+        <li class="member-row">
+          <span class="member-row__avatar member-row__avatar--4" aria-hidden="true"></span>
+          <span class="member-row__name text-body-md">Timur</span>
+          <span class="progress" role="progressbar" aria-label="Timur's progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><span class="progress__fill" style="--value:40"></span></span>
+        </li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- Features (7:59) -->
+  <section class="section" id="features">
+    <div class="section__inner">
+      <header class="section-header">
+        <p class="section-header__eyebrow text-eyebrow">Features</p>
+        <h2 class="text-h2">Everything your group needs</h2>
+      </header>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-card__icon feature-card__icon--violet" aria-hidden="true"></span>
+          <div class="feature-card__text">
+            <h3 class="text-h3">Shared focus timer</h3>
+            <p class="feature-card__description text-body-md">Start a session and everyone's timer runs in sync. Breaks happen together, too.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__icon feature-card__icon--mint" aria-hidden="true"></span>
+          <div class="feature-card__text">
+            <h3 class="text-h3">Group goals</h3>
+            <p class="feature-card__description text-body-md">Set weekly goals for the group and watch the progress bar fill as people check in.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__icon feature-card__icon--amber" aria-hidden="true"></span>
+          <div class="feature-card__text">
+            <h3 class="text-h3">Smart reminders</h3>
+            <p class="feature-card__description text-body-md">Gentle nudges before a session starts, sent the way each member prefers.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing (7:80) -->
+  <section class="section section--subtle" id="pricing">
+    <div class="section__inner">
+      <header class="section-header">
+        <h2 class="text-h2">Simple pricing</h2>
+        <p class="section-header__subtitle text-body-lg">Start free. Upgrade when your group grows.</p>
+      </header>
+      <div class="plans">
+        <article class="pricing-card">
+          <div class="pricing-card__header">
+            <div class="pricing-card__title-row"><h3 class="text-card-title">Free</h3></div>
+            <p class="pricing-card__price-row"><span class="text-price">$0</span><span class="pricing-card__period text-body-md">/ month</span></p>
+            <p class="pricing-card__members text-body-sm">Up to 5 members</p>
+          </div>
+          <ul class="feature-list text-body-md">
+            <li class="feature-list__item">Shared timer</li>
+            <li class="feature-list__item">Group goals</li>
+            <li class="feature-list__item">7-day history</li>
+          </ul>
+          <a class="button button--secondary button--block" href="#">Choose Free</a>
+        </article>
+
+        <article class="pricing-card pricing-card--featured">
+          <div class="pricing-card__header">
+            <div class="pricing-card__title-row"><h3 class="text-card-title">Group</h3><span class="badge badge--accent">Popular</span></div>
+            <p class="pricing-card__price-row"><span class="text-price">$6</span><span class="pricing-card__period text-body-md">/ month</span></p>
+            <p class="pricing-card__members text-body-sm">Up to 20 members</p>
+          </div>
+          <ul class="feature-list text-body-md">
+            <li class="feature-list__item">Everything in Free</li>
+            <li class="feature-list__item">Smart reminders</li>
+            <li class="feature-list__item">Unlimited history</li>
+          </ul>
+          <a class="button button--primary button--block" href="#">Choose Group</a>
+        </article>
+
+        <article class="pricing-card">
+          <div class="pricing-card__header">
+            <div class="pricing-card__title-row"><h3 class="text-card-title">Campus</h3></div>
+            <p class="pricing-card__price-row"><span class="text-price">$29</span><span class="pricing-card__period text-body-md">/ month</span></p>
+            <p class="pricing-card__members text-body-sm">Unlimited members</p>
+          </div>
+          <ul class="feature-list text-body-md">
+            <li class="feature-list__item">Everything in Group</li>
+            <li class="feature-list__item">Admin dashboard</li>
+            <li class="feature-list__item">Priority support</li>
+          </ul>
+          <a class="button button--secondary button--block" href="#">Contact sales</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA (7:168) -->
+  <section class="cta-section">
+    <div class="cta-banner">
+      <div class="cta-banner__text">
+        <h2 class="text-cta">Ready for your next session?</h2>
+        <p class="cta-banner__subtitle text-body-lg">Invite your group in under a minute.</p>
+      </div>
+      <a class="button button--on-brand" href="#">Create your group</a>
+    </div>
+  </section>
+</main>
+
+<!-- Footer (7:175) -->
+<footer class="site-footer text-body-sm">
+  <p>© 2026 Studyloop</p>
+  <nav class="footer-links" aria-label="Legal">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </nav>
+</footer>
+
+</body>
+</html>
